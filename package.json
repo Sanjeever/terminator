@@ -31,10 +31,5 @@
     "vite-plugin-singlefile": "^2.3.4",
     "vitest": "^3.2.4"
   },
-  "pnpm": {
-    "onlyBuiltDependencies": [
-      "esbuild"
-    ]
-  },
   "packageManager": "pnpm@12.29.0"
 }
