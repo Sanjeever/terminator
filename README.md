@@ -17,6 +17,7 @@ Open the [live atlas](https://sanjeever.github.io/terminator/), or build locally
 - Draws the real-time terminator on an interactive orthographic globe with coastlines, borders, the tropics, polar circles and city lights.
 - Choose any of 533 places to read its local time, solar altitude, sunrise, sunset, solar noon, day length, twilight stages and Moon phase.
 - Drag the two sliders under the globe to move through the local day and through the six months on either side of today; the globe, almanac and day-length curve follow.
+- Stays on one screen across browser zoom levels: landscape viewports from 640 × 350 CSS pixels upward use height-aware tiers, and oversized screens centre a framed instrument.
 - Works in English and Simplified Chinese, with System, Light and Dark appearance. Preferences stay in this browser.
 - Everything runs on the device, with no accounts, network requests or telemetry.
 

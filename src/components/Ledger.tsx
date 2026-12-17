@@ -142,10 +142,10 @@ export function Ledger({
           {twilightRows.map((row) => (
             <div className="ledger__trow" role="row" key={row.label}>
               <span role="rowheader">{row.label}</span>
-              <span role="cell" className="ledger__tval">
+              <span role="cell" className={`ledger__tval${row.dawn === null ? ' ledger__tval--empty' : ''}`}>
                 {row.dawn === null ? dash : formatTimeMs(row.dawn, tz)}
               </span>
-              <span role="cell" className="ledger__tval">
+              <span role="cell" className={`ledger__tval${row.dusk === null ? ' ledger__tval--empty' : ''}`}>
                 {row.dusk === null ? dash : formatTimeMs(row.dusk, tz)}
               </span>
             </div>

@@ -77,25 +77,10 @@ a:hover {
 
 .app {
   width: 100%;
-  max-width: 1720px;
-  margin-inline: auto;
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
   background: var(--bg);
-}
-
-@media (min-width: 1721px) {
-  .app {
-    border-inline: 1px solid var(--line);
-  }
-}
-
-@media (min-width: 980px) and (min-height: 640px) {
-  .app {
-    height: 100dvh;
-    overflow: hidden;
-  }
 }
 
 /* ---------- Top bar ---------- */
@@ -1168,25 +1153,20 @@ html[lang='zh-CN'] .about__title {
   }
 }
 
-/* ---------- Responsive ---------- */
+/* ---------- Responsive ----------
 
-@media (max-width: 1220px) {
-  :root {
-    --panel-w: 380px;
-  }
+   Studio layout: one screen, no page scroll, whenever the viewport is at
+   least 640 x 350 CSS pixels and at least 5:4 landscape. This keeps the
+   whole instrument on one screen across browser zoom levels; three height
+   tiers progressively compress spacing and type as the CSS viewport gets
+   shorter.
 
-  .ledger {
-    padding-inline: 24px;
-  }
+   Stacked layout: portrait, narrow and extremely small windows keep the
+   page scrollable.
+*/
 
-  .ledger__hm {
-    font-size: 60px;
-  }
-}
-
-@media (max-width: 979px) {
+@media (max-width: 639.98px), (max-height: 349.98px), (max-aspect-ratio: 12499/10000) {
   .app {
-    display: flex;
     height: auto;
     min-height: 100dvh;
     overflow: visible;
@@ -1218,7 +1198,7 @@ html[lang='zh-CN'] .about__title {
     flex-wrap: wrap;
     gap: 4px 7px;
     min-height: 35px;
-    padding: 8px 0 8px;
+    padding: 8px 0;
     border-top: 1px solid var(--line);
   }
 
@@ -1249,7 +1229,7 @@ html[lang='zh-CN'] .about__title {
   }
 }
 
-@media (max-width: 780px) {
+@media (max-width: 780px) and (max-aspect-ratio: 12499/10000) {
   .chrono {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1333,9 +1313,34 @@ html[lang='zh-CN'] .about__title {
   }
 }
 
-/* Short desktop viewports: compress the almanac and chronograph so the whole
-   instrument still fits without hiding the Moon section. */
-@media (min-width: 980px) and (max-height: 800px) {
+/* Studio shell: one viewport tall, centred and framed when the screen is
+   larger than the instrument's comfortable maximum size. */
+@media (min-width: 640px) and (min-height: 350px) and (min-aspect-ratio: 5/4) {
+  #root {
+    height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .app {
+    width: 100%;
+    height: 100%;
+    max-width: 1920px;
+    max-height: 1120px;
+    min-height: 0;
+    overflow: hidden;
+    border: 1px solid var(--line);
+  }
+}
+
+/* Tier 1 - compact, up to 880 px tall. */
+@media (min-width: 640px) and (min-height: 350px) and (min-aspect-ratio: 5/4) and (max-height: 880px) {
+  .app {
+    --panel-w: clamp(330px, 30vw, 384px);
+  }
+
   .topbar {
     height: 56px;
   }
@@ -1345,7 +1350,7 @@ html[lang='zh-CN'] .about__title {
   }
 
   .ledger {
-    padding: 10px 24px 10px;
+    padding: 10px 22px;
   }
 
   .picker {
@@ -1382,12 +1387,24 @@ html[lang='zh-CN'] .about__title {
     font-size: 12px;
   }
 
+  .ledger__coords {
+    font-size: 11px;
+  }
+
+  .ledger__clock {
+    margin-bottom: 2px;
+  }
+
   .ledger__hm {
     font-size: 50px;
   }
 
   .ledger__sec {
     font-size: 14px;
+  }
+
+  .ledger__zone {
+    font-size: 10.5px;
   }
 
   .ledger__date {
@@ -1435,6 +1452,10 @@ html[lang='zh-CN'] .about__title {
     font-size: 12px;
   }
 
+  .ledger__moon {
+    gap: 12px;
+  }
+
   .moon-glyph {
     width: 38px;
     height: 38px;
@@ -1461,6 +1482,14 @@ html[lang='zh-CN'] .about__title {
     margin-bottom: 5px;
   }
 
+  .chrono__title {
+    font-size: 12px;
+  }
+
+  .chrono__meta {
+    font-size: 10.5px;
+  }
+
   .ribbon__plot {
     height: 50px;
   }
@@ -1471,8 +1500,1037 @@ html[lang='zh-CN'] .about__title {
     margin-top: 4px;
   }
 
+  .day__tick {
+    font-size: 10px;
+  }
+
+  .year__tick {
+    font-size: 9.5px;
+  }
+
   .footer {
     padding: 5px var(--pad-x) 6px;
     font-size: 11px;
+  }
+}
+
+/* Tier 2 - tight, up to 715 px tall (735 px in narrower windows). */
+@media (min-width: 640px) and (min-height: 350px) and (min-aspect-ratio: 5/4) and (max-height: 715px), (min-width: 640px) and (min-height: 350px) and (min-aspect-ratio: 5/4) and (max-width: 1150px) and (max-height: 735px) {
+  .app {
+    --panel-w: clamp(280px, 30vw, 340px);
+    --pad-x: clamp(12px, 1.8vw, 22px);
+  }
+
+  .topbar {
+    height: 46px;
+  }
+
+  .brand {
+    gap: 7px;
+  }
+
+  .brand__mark {
+    width: 19px;
+    height: 19px;
+  }
+
+  .brand__name {
+    font-size: 21px;
+  }
+
+  .topbar__controls {
+    gap: 6px;
+  }
+
+  .theme__button {
+    width: 27px;
+    height: 23px;
+  }
+
+  .pillbtn,
+  .iconbtn {
+    height: 28px;
+  }
+
+  .iconbtn {
+    width: 28px;
+  }
+
+  .pillbtn {
+    min-width: 32px;
+    padding: 0 8px;
+    font-size: 11.5px;
+  }
+
+  .moment {
+    min-height: 26px;
+    gap: 5px;
+    font-size: 10.5px;
+  }
+
+  .moment__time {
+    font-size: 11.5px;
+  }
+
+  .moment__reset {
+    height: 25px;
+    margin-left: 3px;
+    padding: 0 8px 0 6px;
+    font-size: 10.5px;
+  }
+
+  .ledger {
+    padding: 6px 14px 4px;
+  }
+
+  .picker {
+    margin-bottom: 4px;
+  }
+
+  .picker__label {
+    margin-bottom: 0;
+    font-size: 11px;
+  }
+
+  .picker__icon {
+    width: 14px;
+    height: 14px;
+  }
+
+  .picker__input {
+    height: 26px;
+    padding-left: 22px;
+    font-size: 13px;
+  }
+
+  .ledger__moment {
+    margin-bottom: 2px;
+    gap: 1px 6px;
+    font-size: 10.5px;
+  }
+
+  .ledger__city {
+    margin-bottom: 2px;
+    font-size: 26px;
+    line-height: 1.02;
+  }
+
+  html[lang='zh-CN'] .ledger__city {
+    font-size: 25px;
+    line-height: 1.06;
+  }
+
+  .ledger__where {
+    margin-bottom: 5px;
+    gap: 1px 8px;
+    font-size: 11px;
+  }
+
+  .ledger__coords {
+    font-size: 10.5px;
+  }
+
+  .ledger__clock {
+    margin-bottom: 1px;
+  }
+
+  .ledger__hm {
+    font-size: 40px;
+  }
+
+  .ledger__sec {
+    margin-left: 3px;
+    font-size: 12.5px;
+  }
+
+  .ledger__zone {
+    margin-left: 7px;
+    font-size: 10px;
+  }
+
+  .ledger__date {
+    margin-bottom: 6px;
+    font-size: 11.5px;
+  }
+
+  .ledger__section {
+    margin-bottom: 3px;
+    padding-top: 6px;
+  }
+
+  .ledger__section--moon {
+    margin-bottom: 0;
+  }
+
+  .ledger__heading {
+    margin-bottom: 4px;
+    font-size: 11px;
+  }
+
+  .ledger__grid {
+    gap: 2px 6px;
+  }
+
+  .ledger__cell dt {
+    margin-bottom: 1px;
+    font-size: 10.5px;
+  }
+
+  .ledger__cell dd {
+    font-size: 12.5px;
+  }
+
+  .ledger__note {
+    margin-top: 2px;
+    font-size: 11px;
+    line-height: 1.35;
+  }
+
+  .ledger__trow {
+    grid-template-columns: minmax(0, 1fr) 48px 48px;
+    padding: 1px 0;
+  }
+
+  .ledger__trow > span:first-child {
+    font-size: 11.5px;
+  }
+
+  .ledger__trow--head {
+    padding-bottom: 1px;
+  }
+
+  .ledger__trow--head span {
+    font-size: 10px;
+  }
+
+  .ledger__tval {
+    font-size: 11.5px;
+  }
+
+  .ledger__moon {
+    gap: 10px;
+  }
+
+  .moon-glyph {
+    width: 30px;
+    height: 30px;
+  }
+
+  .ledger__phasename {
+    margin-bottom: 0;
+    font-size: 12.5px;
+  }
+
+  .ledger__illum {
+    font-size: 11px;
+  }
+
+  .ledger__moontimes {
+    gap: 2px;
+  }
+
+  .ledger__moontimes dt {
+    font-size: 10.5px;
+  }
+
+  .ledger__moontimes dd {
+    min-width: 34px;
+    font-size: 11.5px;
+  }
+
+  .chrono__half {
+    padding: 7px var(--pad-x) 5px;
+  }
+
+  .chrono__head {
+    margin-bottom: 3px;
+  }
+
+  .chrono__title {
+    font-size: 11.5px;
+  }
+
+  .chrono__meta {
+    font-size: 10px;
+  }
+
+  .ribbon__plot {
+    height: 38px;
+  }
+
+  .day__axis,
+  .year__axis {
+    height: 12px;
+    margin-top: 2px;
+  }
+
+  .day__tick {
+    font-size: 9.5px;
+  }
+
+  .year__tick {
+    font-size: 9px;
+  }
+
+  .ribbon__knob {
+    width: 10px;
+    height: 10px;
+    border-width: 1.5px;
+  }
+
+  .day__mark {
+    height: 5px;
+  }
+
+  .footer {
+    gap: 2px 14px;
+    padding: 3px var(--pad-x) 4px;
+    font-size: 10.5px;
+  }
+
+  .globe__hint {
+    bottom: 10px;
+    font-size: 11px;
+  }
+}
+
+/* Tier 3 - ultra, up to 580 px tall. Twilight folds into three columns and
+   the picker label and UTC date step aside so the instrument still fits. */
+@media (min-width: 640px) and (min-height: 350px) and (min-aspect-ratio: 5/4) and (max-height: 580px) {
+  .app {
+    --panel-w: clamp(250px, 31vw, 316px);
+    --pad-x: clamp(10px, 1.5vw, 16px);
+  }
+
+  .topbar {
+    height: 40px;
+  }
+
+  .brand {
+    gap: 6px;
+  }
+
+  .brand__mark {
+    width: 17px;
+    height: 17px;
+  }
+
+  .brand__name {
+    font-size: 19px;
+  }
+
+  .topbar__controls {
+    gap: 4px;
+  }
+
+  .theme {
+    padding: 1px;
+  }
+
+  .theme__button {
+    width: 24px;
+    height: 21px;
+  }
+
+  .theme__button svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .pillbtn,
+  .iconbtn {
+    height: 25px;
+  }
+
+  .iconbtn {
+    width: 25px;
+  }
+
+  .iconbtn svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .pillbtn {
+    min-width: 29px;
+    padding: 0 7px;
+    font-size: 10.5px;
+  }
+
+  .moment {
+    min-height: 24px;
+    gap: 5px;
+    font-size: 10.5px;
+  }
+
+  .moment__date {
+    display: none;
+  }
+
+  .moment__time {
+    font-size: 11px;
+  }
+
+  .moment__reset {
+    height: 23px;
+    margin-left: 2px;
+    padding: 0 8px 0 6px;
+    gap: 4px;
+    font-size: 10px;
+  }
+
+  .ledger {
+    padding: 5px 12px 3px;
+  }
+
+  .picker {
+    margin-bottom: 4px;
+  }
+
+  .picker__label {
+    display: none;
+  }
+
+  .picker__field {
+    border-bottom-color: var(--line);
+  }
+
+  .picker__icon {
+    width: 13px;
+    height: 13px;
+  }
+
+  .picker__input {
+    height: 23px;
+    padding: 0 24px 0 19px;
+    font-size: 12px;
+  }
+
+  .ledger__moment {
+    margin-bottom: 2px;
+    gap: 1px 5px;
+    font-size: 10.5px;
+    line-height: 1.35;
+  }
+
+  .ledger__city {
+    margin-bottom: 1px;
+    font-size: 23px;
+    line-height: 1.02;
+  }
+
+  html[lang='zh-CN'] .ledger__city {
+    font-size: 22px;
+    line-height: 1.08;
+  }
+
+  .ledger__where {
+    margin-bottom: 3px;
+    gap: 1px 6px;
+    font-size: 10.5px;
+  }
+
+  .ledger__coords {
+    font-size: 10px;
+  }
+
+  .ledger__clock {
+    margin-bottom: 0;
+  }
+
+  .ledger__hm {
+    font-size: 34px;
+  }
+
+  .ledger__sec {
+    margin-left: 3px;
+    font-size: 11px;
+  }
+
+  .ledger__zone {
+    margin-left: 6px;
+    font-size: 9.5px;
+  }
+
+  .ledger__date {
+    margin-bottom: 4px;
+    font-size: 10.5px;
+  }
+
+  .ledger__section {
+    margin-bottom: 2px;
+    padding-top: 4px;
+  }
+
+  .ledger__section--moon {
+    margin-bottom: 0;
+  }
+
+  .ledger__heading {
+    margin-bottom: 2px;
+    font-size: 10.5px;
+  }
+
+  .ledger__grid {
+    gap: 1px 5px;
+  }
+
+  .ledger__cell dt {
+    margin-bottom: 0;
+    font-size: 10px;
+  }
+
+  .ledger__cell dd {
+    font-size: 11.25px;
+  }
+
+  .ledger__note {
+    margin-top: 1px;
+    font-size: 10.5px;
+    line-height: 1.3;
+  }
+
+  .ledger__twilight {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1px 4px;
+  }
+
+  .ledger__trow {
+    display: block;
+    min-width: 0;
+    padding: 0;
+    white-space: nowrap;
+  }
+
+  .ledger__twilight .ledger__trow--head {
+    display: none;
+  }
+
+  .ledger__trow > span:first-child {
+    display: block;
+    font-size: 10px;
+    line-height: 1.3;
+    color: var(--muted);
+  }
+
+  .ledger__tval {
+    display: inline;
+    font-size: 10px;
+    line-height: 1.35;
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  .ledger__tval + .ledger__tval::before {
+    content: '–';
+    margin: 0 1px;
+    color: var(--faint);
+  }
+
+  .ledger__tval--empty + .ledger__tval--empty {
+    display: none;
+  }
+
+  .ledger__moon {
+    gap: 8px;
+  }
+
+  .moon-glyph {
+    width: 26px;
+    height: 26px;
+  }
+
+  .ledger__phasename {
+    margin-bottom: 0;
+    font-size: 12px;
+    line-height: 1.2;
+  }
+
+  .ledger__illum {
+    font-size: 10.5px;
+    line-height: 1.3;
+  }
+
+  .ledger__moontimes {
+    gap: 1px;
+  }
+
+  .ledger__moontimes > div {
+    gap: 5px;
+  }
+
+  .ledger__moontimes dt {
+    font-size: 10px;
+  }
+
+  .ledger__moontimes dd {
+    min-width: 31px;
+    font-size: 10.5px;
+  }
+
+  .chrono__half {
+    padding: 5px var(--pad-x) 4px;
+  }
+
+  .chrono__head {
+    margin-bottom: 2px;
+  }
+
+  .chrono__title {
+    font-size: 10.5px;
+  }
+
+  .chrono__meta {
+    font-size: 9.5px;
+  }
+
+  .ribbon__plot {
+    height: 32px;
+  }
+
+  .day__axis,
+  .year__axis {
+    height: 11px;
+    margin-top: 2px;
+  }
+
+  .day__tick {
+    font-size: 9px;
+  }
+
+  .year__tick {
+    font-size: 8.5px;
+  }
+
+  .ribbon__knob {
+    width: 9px;
+    height: 9px;
+    border-width: 1.5px;
+  }
+
+  .year__knob {
+    width: 8px;
+    height: 8px;
+  }
+
+  .day__mark {
+    height: 4px;
+  }
+
+  .footer {
+    gap: 2px 10px;
+    padding: 2px var(--pad-x) 3px;
+    font-size: 9.5px;
+    line-height: 1.4;
+  }
+
+  .footer__credits {
+    gap: 1px 10px;
+  }
+
+  .globe__hint {
+    bottom: 7px;
+    left: var(--pad-x);
+    gap: 6px;
+    font-size: 10px;
+  }
+
+  .globe__hint-mark {
+    width: 11px;
+    height: 11px;
+    border-width: 1.2px;
+  }
+}
+
+/* Tier 4 - micro, up to 470 px tall. At this height the date already lives
+   in the day ribbon heading, so the ledger drops its duplicate date row. */
+@media (min-width: 640px) and (min-height: 350px) and (min-aspect-ratio: 5/4) and (max-height: 470px) {
+  .topbar {
+    height: 36px;
+  }
+
+  .brand {
+    gap: 5px;
+  }
+
+  .brand__mark {
+    width: 15px;
+    height: 15px;
+  }
+
+  .brand__name {
+    font-size: 17px;
+  }
+
+  .topbar__controls {
+    gap: 4px;
+  }
+
+  .theme__button {
+    width: 22px;
+    height: 19px;
+  }
+
+  .theme__button svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .pillbtn,
+  .iconbtn {
+    height: 23px;
+  }
+
+  .iconbtn {
+    width: 23px;
+  }
+
+  .iconbtn svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .pillbtn {
+    min-width: 27px;
+    padding: 0 6px;
+    font-size: 10px;
+  }
+
+  .moment {
+    min-height: 22px;
+    gap: 4px;
+    font-size: 10px;
+  }
+
+  .moment__time {
+    font-size: 10.5px;
+  }
+
+  .moment__reset {
+    height: 21px;
+    padding: 0 6px 0 5px;
+    gap: 3px;
+    font-size: 9.5px;
+  }
+
+  .ledger {
+    padding: 4px 10px 3px;
+  }
+
+  .picker {
+    margin-bottom: 2px;
+  }
+
+  .picker__icon {
+    width: 12px;
+    height: 12px;
+  }
+
+  .picker__input {
+    height: 21px;
+    padding: 0 22px 0 17px;
+    font-size: 11.5px;
+  }
+
+  .picker__clear {
+    width: 20px;
+    height: 20px;
+  }
+
+  .ledger__moment {
+    margin-bottom: 1px;
+    gap: 0 4px;
+    font-size: 10px;
+    line-height: 1.3;
+  }
+
+  .ledger__city {
+    margin-bottom: 0;
+    font-size: 21px;
+    line-height: 1;
+  }
+
+  html[lang='zh-CN'] .ledger__city {
+    font-size: 20px;
+    line-height: 1.05;
+  }
+
+  .ledger__where {
+    margin-bottom: 2px;
+    gap: 1px 5px;
+    font-size: 10px;
+    line-height: 1.3;
+  }
+
+  .ledger__coords {
+    font-size: 9.5px;
+  }
+
+  .ledger__hm {
+    font-size: 29px;
+  }
+
+  .ledger__sec {
+    margin-left: 2px;
+    font-size: 10px;
+  }
+
+  .ledger__zone {
+    margin-left: 5px;
+    font-size: 9px;
+  }
+
+  .ledger__date {
+    display: none;
+  }
+
+  .ledger__section {
+    margin-bottom: 2px;
+    padding-top: 3px;
+  }
+
+  .ledger__heading {
+    margin-bottom: 1px;
+    font-size: 10px;
+    line-height: 1.2;
+  }
+
+  .ledger__grid {
+    gap: 1px 4px;
+  }
+
+  .ledger__cell dt {
+    font-size: 9.5px;
+    line-height: 1.25;
+  }
+
+  .ledger__cell dd {
+    font-size: 11px;
+  }
+
+  .ledger__note {
+    margin-top: 1px;
+    font-size: 10px;
+    line-height: 1.25;
+  }
+
+  .ledger__twilight {
+    gap: 1px 3px;
+  }
+
+  .ledger__trow > span:first-child {
+    font-size: 9.5px;
+    line-height: 1.2;
+  }
+
+  .ledger__tval {
+    font-size: 9.5px;
+    line-height: 1.25;
+  }
+
+  .ledger__moon {
+    gap: 7px;
+  }
+
+  .moon-glyph {
+    width: 22px;
+    height: 22px;
+  }
+
+  .ledger__phasename {
+    font-size: 11px;
+    line-height: 1.15;
+  }
+
+  .ledger__illum {
+    font-size: 10px;
+    line-height: 1.25;
+  }
+
+  .ledger__moontimes {
+    gap: 0;
+  }
+
+  .ledger__moontimes > div {
+    gap: 4px;
+  }
+
+  .ledger__moontimes dt {
+    font-size: 9.5px;
+  }
+
+  .ledger__moontimes dd {
+    min-width: 29px;
+    font-size: 10px;
+  }
+
+  .chrono__half {
+    padding: 4px var(--pad-x) 3px;
+  }
+
+  .chrono__head {
+    margin-bottom: 1px;
+  }
+
+  .chrono__title {
+    font-size: 10px;
+  }
+
+  .chrono__meta {
+    font-size: 9px;
+  }
+
+  .ribbon__plot {
+    height: 28px;
+  }
+
+  .day__axis,
+  .year__axis {
+    height: 10px;
+    margin-top: 1px;
+  }
+
+  .day__tick {
+    font-size: 8.5px;
+  }
+
+  .year__tick {
+    font-size: 8px;
+  }
+
+  .ribbon__knob {
+    width: 8px;
+    height: 8px;
+    border-width: 1.5px;
+  }
+
+  .year__knob {
+    width: 7px;
+    height: 7px;
+  }
+
+  .day__mark {
+    height: 3px;
+  }
+
+  .footer {
+    gap: 2px 8px;
+    padding: 2px var(--pad-x);
+    font-size: 9px;
+    line-height: 1.35;
+  }
+
+  .footer__credits {
+    gap: 1px 8px;
+  }
+
+  .globe__hint {
+    bottom: 5px;
+    font-size: 9.5px;
+  }
+
+  .globe__hint-mark {
+    width: 10px;
+    height: 10px;
+    border-width: 1px;
+  }
+}
+
+/* Tier 5 - the smallest studio window, up to 400 px tall (for example a
+   640 x 360 viewport at 300% zoom). The secondary delta note yields so the
+   full almanac still fits without scrolling. */
+@media (min-width: 640px) and (min-height: 350px) and (min-aspect-ratio: 5/4) and (max-height: 400px) {
+  .topbar {
+    height: 30px;
+  }
+
+  .brand__mark {
+    width: 14px;
+    height: 14px;
+  }
+
+  .brand__name {
+    font-size: 15px;
+  }
+
+  .theme__button {
+    width: 21px;
+    height: 18px;
+  }
+
+  .pillbtn,
+  .iconbtn {
+    height: 21px;
+  }
+
+  .iconbtn {
+    width: 21px;
+  }
+
+  .moment {
+    min-height: 20px;
+  }
+
+  .moment__reset {
+    height: 19px;
+  }
+
+  .ledger {
+    padding: 1px 10px 0;
+  }
+
+  .picker {
+    margin-bottom: 1px;
+  }
+
+  .picker__input {
+    height: 19px;
+  }
+
+  .ledger__hm {
+    font-size: 26px;
+  }
+
+  .ledger__section {
+    margin-bottom: 1px;
+    padding-top: 2px;
+  }
+
+  .ledger__note {
+    display: none;
+  }
+
+  .chrono__half {
+    padding: 2px var(--pad-x) 2px;
+  }
+
+  .chrono__title {
+    font-size: 9.5px;
+  }
+
+  .chrono__meta {
+    font-size: 8.5px;
+  }
+
+  .ribbon__plot {
+    height: 22px;
+  }
+
+  .day__axis,
+  .year__axis {
+    height: 9px;
+    margin-top: 1px;
+  }
+
+  .day__tick,
+  .year__tick {
+    font-size: 8px;
+  }
+
+  .footer {
+    padding: 1px var(--pad-x);
+    font-size: 8.5px;
+    line-height: 1.3;
   }
 }

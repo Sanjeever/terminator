@@ -8,6 +8,10 @@ All notable changes to this project are documented here. The format follows [Kee
 
 - Live edition on GitHub Pages, built, tested and deployed by `.github/workflows/pages.yml` on every push to `main`.
 
+### Changed
+
+- Keep the whole instrument on one screen across browser zoom levels: landscape viewports from 640 × 350 CSS pixels upward now use a five-tier compact studio layout, and oversized viewports centre a framed instrument instead of stretching it.
+
 ## [1.0.0] - 2026-12-17
 
 ### Added
