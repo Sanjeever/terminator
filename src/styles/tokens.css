@@ -1,0 +1,86 @@
+:root {
+  color-scheme: light dark;
+
+  --font-sans: 'Geist Variable', 'Geist', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif;
+  --font-mono: 'Geist Mono Variable', 'Geist Mono', ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  --font-serif: 'Instrument Serif', 'Songti SC', 'Noto Serif CJK SC', 'STSong', 'SimSun', Georgia, serif;
+
+  --bg: light-dark(#ece7dc, #060a0f);
+  --bg-elev: light-dark(#f4f0e7, #0b1219);
+  --ink: light-dark(#15191b, #f2ede4);
+  --ink-soft: light-dark(#3a3f41, #c8c2b7);
+  --muted: light-dark(#5c605d, #98a0a6);
+  --faint: light-dark(#68655d, #74808b);
+  --line: light-dark(rgba(21, 25, 27, 0.13), rgba(242, 237, 228, 0.1));
+  --line-strong: light-dark(rgba(21, 25, 27, 0.25), rgba(242, 237, 228, 0.21));
+  --surface: light-dark(rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.045));
+  --surface-hover: light-dark(rgba(21, 25, 27, 0.06), rgba(255, 255, 255, 0.08));
+  --accent: light-dark(#9b4217, #eda76e);
+  --accent-soft: light-dark(rgba(155, 66, 23, 0.1), rgba(237, 167, 110, 0.14));
+  --cool: light-dark(#2a5b69, #86b7c8);
+  --scrim: light-dark(rgba(28, 23, 16, 0.42), rgba(0, 0, 0, 0.62));
+  --shadow: 0 14px 36px light-dark(rgba(60, 45, 20, 0.16), rgba(0, 0, 0, 0.52));
+  --focus: light-dark(#9b4217, #f2b27b);
+
+  /* Globe shader colours */
+  --g-bg: var(--bg);
+  --g-ocean-day: light-dark(#9cc2c9, #1a4757);
+  --g-land-day: light-dark(#f3ebd9, #b6a27c);
+  --g-ocean-night: light-dark(#22324a, #06121a);
+  --g-land-night: light-dark(#384459, #172029);
+  --g-coast-day: light-dark(#263134, #f0e2c8);
+  --g-coast-night: light-dark(#7389a6, #4f6476);
+  --g-grid-day: light-dark(#1f2b31, #d6e5e8);
+  --g-grid-night: light-dark(#93a8c4, #86a3b2);
+  --g-special-day: light-dark(#8e3c15, #f2aa6f);
+  --g-special-night: light-dark(#c98a62, #c68a5e);
+  --g-spec: light-dark(#ffffff, #ffe6c4);
+  --g-dusk: light-dark(#d2662f, #ff8a45);
+  --g-rose: light-dark(#a5483f, #d65a62);
+  --g-sky: light-dark(#6d9fb8, #67a7cc);
+
+  /* Overlay marks on the globe */
+  --o-dot-day: light-dark(#1a2226, #f2ede4);
+  --o-dot-night: light-dark(#ffe0b0, #ffd59a);
+
+  /* Daylight ribbon colours, from astronomical night to full day */
+  --band-night: light-dark(#22314d, #071120);
+  --band-astro: light-dark(#40538a, #0f2247);
+  --band-nautical: light-dark(#7b7fb3, #20447c);
+  --band-civil: light-dark(#d38257, #b85e44);
+  --band-day: light-dark(#f2d29b, #f0bf78);
+
+  /* Moon glyph */
+  --moon-lit: light-dark(#1a2024, #f1e9db);
+  --moon-dark: light-dark(rgba(21, 25, 27, 0.1), rgba(242, 237, 228, 0.1));
+  --moon-rim: light-dark(rgba(21, 25, 27, 0.28), rgba(242, 237, 228, 0.3));
+
+  --pad-x: max(clamp(16px, 2.1vw, 32px), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+  --panel-w: 412px;
+}
+
+:root:has(> head > meta[name='color-scheme'][content='dark']) {
+  color-scheme: dark;
+}
+
+:root:has(> head > meta[name='color-scheme'][content='light']) {
+  color-scheme: light;
+}
+
+/* Embedders such as the Artifact viewer express their theme with data-theme. */
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+/* An explicit choice in this instrument wins over the surrounding theme. */
+:root[data-preferred-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-preferred-theme='dark'] {
+  color-scheme: dark;
+}

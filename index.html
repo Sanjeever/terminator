@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('terminator.theme');
+          if (t === 'light' || t === 'dark') {
+            document.querySelector('meta[name="color-scheme"]').setAttribute('content', t);
+            document.documentElement.setAttribute('data-preferred-theme', t);
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <meta name="description" content="A live atlas of the line between day and night on Earth." />
+    <meta
+      name="claude:search"
+      content="Terminator is a live astronomical instrument that draws the moving line between day and night on Earth. Drag the globe, choose among 533 places, and scrub through a local day or half a year to watch the terminator, twilight, Moon phase and daylight curve change. It has a dark ink-and-copper look and a warm paper light theme, in English and Simplified Chinese."
+    />
+    <meta name="claude:viewport-fit-sides" content="cover" />
+    <meta name="theme-color" content="#060a0f" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23060a0f'/%3E%3Ccircle cx='12' cy='12' r='8' fill='none' stroke='%23f2ede4' stroke-width='1.5'/%3E%3Cpath d='M12 4a8 8 0 0 1 0 16C7.4 16.5 7.4 7.5 12 4Z' fill='%23eaa36a'/%3E%3C/svg%3E"
+    />
+    <title>Terminator</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
